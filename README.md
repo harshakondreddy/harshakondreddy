@@ -10,6 +10,7 @@ I also build practical tools—from a published Chrome extension to macOS keyboa
 
 ## Selected Projects
 
+- **[Hatch](https://github.com/harshakondreddy/Hatch-SSHClient)** — A lightweight macOS SSH client built with Rust and Tauri, with split terminals, SFTP, jump hosts, port tunnels and `sudo` handling.
 - **[SpringInfo](https://github.com/harshakondreddy/springinfo)** — A Chrome extension I created and published that helps inspect Spring services registered in Eureka, with service information, Swagger links, and table navigation tools.
 - **[HacKey](https://github.com/harshakondreddy/HacKey)** — A local-first macOS tool for keyboard-driven clicking and scrolling using Accessibility APIs.
 - **[AI Skills](https://github.com/harshakondreddy/AI-skills)** — Reusable agent skills, including an engineering workflow that structures planning, execution, and verification around observable evidence.
