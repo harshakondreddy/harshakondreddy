@@ -38,7 +38,7 @@ jobs:
     bullets:
       - Co-designed, deployed, and supported **Kubernetes platforms** across on-premises bare metal, Azure and Oracle VMs, AKS, and EKS.
       - Built and upgraded **RHEL-based Kubernetes clusters** using Kubespray, kubeadm, containerd, HAProxy, and NFS, including etcd and container-runtime compatibility.
-      - Operated **air-gapped clusters** with offline delivery — dependency-resolved RPM bundles, images and wheels moved by checksummed transfer into a local repository.
+      - Deploy, upgrade, and run **air-gapped Kubernetes** on RHEL 9 with offline bundles and a team-built installer; authored the 1.32 → 1.35 upgrade patch, proven in QA before production.
       - Managed **Kubernetes certificates** before and after expiration using manual and automated renewal methods; troubleshot control-plane, networking, and storage issues.
       - Configured containerized Spring Boot services on Kubernetes, including resource limits, ConfigMaps, namespaces, and service selectors.
       - Co-led **source-control and CI/CD modernization** from Bitbucket to GitHub and Bamboo to GitHub Actions, handling planning, implementation, cutover, validation, and handover.
@@ -48,7 +48,10 @@ jobs:
       - Coordinated **customer production deployments**, communicated infrastructure requirements and business justifications, and handled rollback.
       - Served as **acting lead** for a team of 5 engineers — planning work and assigning tasks.
       - Led **Log4Shell emergency patch delivery** as a Release Engineer, coordinating across development, test, preproduction, and production environments.
-      - Planned and tested **multi-site hardening and patching** changes in staging, documenting risks and rollback procedures.
+      - Planned a **hardening and patching package** for ~22 production sites and tested it in 4 staging environments, with downtime and risk documented for each change.
+      - Diagnosed **PostgreSQL** connection exhaustion and disk-full incidents to root cause; ported database provisioning to PostgreSQL 15 with verified restores.
+      - Right-sized CPU, memory, and JVM heap for **~30 Kubernetes workloads**, including Hazelcast and Elasticsearch.
+      - Use **GitHub Copilot** and **Microsoft 365 Copilot** to speed up troubleshooting and runbooks, checking every output against live systems.
     tags:
       - { name: Kubernetes,     color: "" }
       - { name: RHEL,           color: "" }
