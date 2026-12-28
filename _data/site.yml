@@ -11,6 +11,7 @@ job_title: Advance Software Engineer   # your official title; shown in the foote
 # Browser tab title and the text Google / LinkedIn previews show
 page_title: "Sri Harsha Kondreddy | DevOps & SRE Engineer"
 meta_description: "Sri Harsha Kondreddy — DevOps & SRE engineer with 8+ years across Kubernetes (on-prem, AKS, EKS), RHEL, Azure, CI/CD, release engineering, and AI-assisted automation."
+site_url: https://harshakondreddy.github.io/harshakondreddy/   # public address, ends with /
 share_image: assets/photo-blazer.jpg   # picture shown when the link is shared
 favicon: https://avatars.githubusercontent.com/u/40243638?v=4
 

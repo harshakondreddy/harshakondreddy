@@ -728,10 +728,14 @@
     .edu-wrap{grid-template-columns:1fr}
     .edu-body{flex-direction:column;align-items:flex-start;gap:1.1rem}
   }
-  @media(max-width:768px){
+  /* Menu button up to 960px: seven links don't fit beside the logo and buttons below that */
+  @media(max-width:960px){
     .nlinks{display:none}
     .bur{display:flex}
     .nlinks.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;right:0;padding:.875rem;background:var(--mob-menu-bg);border:1px solid var(--border);border-radius:16px;gap:.15rem;box-shadow:var(--shadow)}
+    .nlinks.open a{display:block}
+  }
+  @media(max-width:768px){
     .stats{grid-template-columns:1fr 1fr}
     .proj-grid{grid-template-columns:1fr}
     .cert-grid{grid-template-columns:1fr}
@@ -775,7 +779,7 @@
   #srail{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));top:50%;transform:translateY(-50%);z-index:850;width:22px;display:flex;flex-direction:column;gap:.95rem;align-items:center;pointer-events:none}
   #srail a{position:relative;width:9px;height:9px;border-radius:50%;background:var(--t4);opacity:.5;pointer-events:auto;transition:transform .25s var(--ease),background .25s var(--ease),opacity .25s var(--ease)}
   #srail a::before{content:'';position:absolute;inset:-16px;border-radius:50%}
-  #srail a:hover,#srail a:focus-visible{opacity:1;background:var(--p);transform:scale(1.35);outline:none}
+  #srail a:hover,#srail a:focus-visible{opacity:1;background:var(--p);transform:scale(1.35)}
   #srail a.act{opacity:1;background:var(--p);transform:scale(1.5);box-shadow:0 0 0 4px rgba(255,122,26,.18)}
   #srail a::after{content:attr(data-label);position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%) translateX(4px);background:var(--mob-menu-bg);border:1px solid var(--border);color:var(--t1);font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:50px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);box-shadow:var(--shadow)}
   #srail a:hover::after,#srail a:focus-visible::after,#srail a:active::after{opacity:1;transform:translateY(-50%) translateX(0)}
@@ -844,7 +848,7 @@
   .proj-toggle i{transition:transform .3s var(--ease)}
   .proj-card.open .proj-toggle i{transform:rotate(180deg)}
   .pm-sec{margin-bottom:1.1rem}
-  .pm-sec h3{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--p);margin-bottom:.45rem}
+  .pm-sec h4{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--p);margin-bottom:.45rem}
   .pm-sec p{color:var(--t2);font-size:.9rem;line-height:1.78}
   .pm-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:0 0 1.1rem}
   .pm-metric{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:.7rem .8rem}
@@ -1032,3 +1036,23 @@
   .pm-arrow{display:flex;justify-content:center;color:var(--p);font-size:.8rem;transform:rotate(90deg);height:1rem;align-items:center}
   /* While a case study is open, other cards keep their natural height instead of stretching to the open one */
   .proj-grid.has-open{align-items:start}
+
+  /* ════ Accessibility & small-screen fixes ════ */
+  .skip{position:fixed;top:10px;left:10px;z-index:10070;padding:.7rem 1.1rem;border-radius:10px;background:var(--p2);color:#fff;font-weight:700;transform:translateY(-200%)}
+  .skip:focus{transform:none}
+  main:focus{outline:none}
+  /* Tabbing into the hidden menu bar brings it back */
+  nav.hide:has(:focus-visible){transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+  /* Comfortable tap targets */
+  .exp-toggle,.proj-toggle{min-height:32px}
+  .cmdk-hint{min-height:32px}
+  .proj-links .proj-link{min-height:24px}
+  #toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom, 0px));z-index:10060;max-width:calc(100vw - 2rem);padding:.7rem 1.2rem;border-radius:50px;border:1px solid var(--border);background:var(--mob-menu-bg);color:var(--t1);font-size:.85rem;font-weight:600;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;pointer-events:none}
+  #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  /* Light theme: the orange text was too pale to read comfortably (WCAG AA) */
+  [data-theme="light"]{--gradT:linear-gradient(135deg,#d24d0a,#a83c08)}
+  [data-theme="light"] :is(.hbadge,.htyped .tc,.tli-co,.edu-school-rmd,.cert-org,.proj-link,.proj-toggle,.exp-toggle,.tag:not(.g):not(.c):not(.a):not(.y)){color:#a83c08}
+  /* White text on the orange buttons needs a slightly deeper orange */
+  .btnP,.skf.act,.expf.act{background:linear-gradient(135deg,#b8460a,#ca4b0a)!important}
+  /* Podman's dark purple disappears on the dark background */
+  [data-theme="dark"] .devicon-podman-plain.colored{color:#c08fd6}

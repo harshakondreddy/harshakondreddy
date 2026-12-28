@@ -12,7 +12,7 @@
         <div class="edu-body">
           <div class="edu-logo-{{ sc.theme }}">{{ sc.logo_text }}{% if sc.logo %}<img src="{{ sc.logo }}" alt="{{ sc.logo_alt | default: sc.school | escape }}" loading="lazy" onerror="this.remove()">{% endif %}</div>
           <div>
-            <div class="edu-deg">{{ sc.degree | escape }}</div>
+            <div class="edu-deg" role="heading" aria-level="3">{{ sc.degree | escape }}</div>
             <div class="edu-school edu-school-{{ sc.theme }}">{{ sc.school | escape }}</div>
             <div class="edu-field">{{ sc.field | escape }}</div>
             <div class="edu-meta">

@@ -11,7 +11,7 @@ section:
   label_icon: fa-solid fa-layer-group
   title: My Tech
   title_highlight: Arsenal
-  subtitle: Battle-tested technologies across cloud, containers, CI/CD, monitoring, and more.
+  subtitle: What I work with across cloud, containers, CI/CD, monitoring, and more.
 
 # Logos in the scrolling strip (the list is repeated automatically for the loop)
 marquee_icons:
@@ -42,6 +42,7 @@ groups:
     skills:
       - { name: Kubernetes, icon: devicon-kubernetes-plain colored, core_percent: 95 }
       - { name: Kubespray,  icon: fa-solid fa-cubes-stacked, style: "color:var(--cy);font-size:.85rem" }
+      - { name: kubeadm,    icon: fa-solid fa-terminal, style: "color:var(--cy);font-size:.85rem" }
       - { name: Docker,     icon: devicon-docker-plain colored, core_percent: 90 }
       - { name: containerd, icon: fa-solid fa-box, style: "color:var(--t2);font-size:.85rem" }
       - { name: Podman,     icon: devicon-podman-plain colored }
@@ -75,6 +76,7 @@ groups:
     skills:
       - { name: GitHub Actions, icon: devicon-githubactions-plain colored, core_percent: 84 }
       - { name: Jenkins,        icon: devicon-jenkins-plain colored, core_percent: 72 }
+      - { name: Bamboo,         icon: devicon-bamboo-original, style: "color:var(--t2)" }
       - { name: Terraform,      icon: devicon-terraform-plain colored, core_percent: 78 }
       - { name: Ansible,        icon: devicon-ansible-plain colored }
       - { name: Git,            icon: devicon-git-plain colored }
@@ -95,6 +97,7 @@ groups:
       - { name: Kafka,      icon: devicon-apachekafka-original, style: "color:var(--t2)" }
       - { name: RabbitMQ,   icon: devicon-rabbitmq-original colored }
       - { name: PostgreSQL, icon: devicon-postgresql-plain colored }
+      - { name: Hazelcast,  icon: fa-solid fa-bolt, style: "color:var(--p);font-size:.85rem" }
 
   - name: Programming
     icon: fa-solid fa-code

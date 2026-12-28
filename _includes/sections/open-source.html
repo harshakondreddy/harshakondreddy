@@ -9,7 +9,7 @@
       {%- for r in os.repos %}
       <div class="proj-card oss-card reveal">
         <div class="proj-icon">{{ r.emoji }}</div>
-        <div class="proj-name">{{ r.name | escape }}{% if r.status %} <span class="oss-status">{{ r.status | escape }}</span>{% endif %}</div>
+        <div class="proj-name" role="heading" aria-level="3">{{ r.name | escape }}{% if r.status %} <span class="oss-status">{{ r.status | escape }}</span>{% endif %}</div>
         <p class="proj-desc">{% include inline-markdown.html text=r.description %}</p>
         {%- if r.links %}
         <div class="proj-links">

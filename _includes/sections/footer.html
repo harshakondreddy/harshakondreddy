@@ -9,6 +9,6 @@
       <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="sico" aria-label="LinkedIn">{% include icon.html cls="fa-brands fa-linkedin" %}</a>
       <a href="mailto:{{ s.email }}" class="sico" aria-label="Email">{% include icon.html cls="fa-solid fa-envelope" %}</a>
     </div>
-    <div class="fbot">© {{ s.footer.copyright_year }} {{ s.name | escape }} · {{ s.footer.tagline | escape }}</div>
+    <div class="fbot">© <span id="cyear">{{ s.footer.copyright_year }}</span> {{ s.name | escape }} · {{ s.footer.tagline | escape }}</div>
   </div>
 </footer>

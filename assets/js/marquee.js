@@ -6,7 +6,7 @@
   var offset=0,vel=0,dragging=false;
   var prevX=0,prevT=0;
   var trackHalf=0,paused=false;
-  var AUTO=0.5;
+  var AUTO=matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.5;   /* stays still if the visitor asked for less motion */
   function measure(){trackHalf=Math.round(track.scrollWidth/2);return trackHalf>0;}
   if(!measure())window.addEventListener('load',measure,{once:true});
   function wrap(v){if(!trackHalf)return v;v=v%trackHalf;if(v>0)v-=trackHalf;return v;}

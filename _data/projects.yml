@@ -36,7 +36,7 @@ projects:
 
   - name: "Kubernetes Container Runtime Migration: Docker → containerd on RHEL"
     emoji: 🔄
-    description: Executed the migration of the Kubernetes container runtime from Docker to **containerd on RHEL-based nodes** — a distinct and technically complex process on RHEL compared with other Linux distributions — validating workloads in each environment with a rollback runbook ready.
+    description: Moved Kubernetes clusters from Docker to **containerd on RHEL-based nodes**, node by node, validating workloads in each environment with a rollback runbook ready.
     tags: [Kubernetes, RHEL, containerd, Docker]
     case_study:
       metrics:
@@ -101,7 +101,7 @@ projects:
 
   - name: AI-Assisted Operations with Human Validation
     emoji: 🤖
-    description: Use AI in day-to-day operations to troubleshoot **VM slowness** and **cache issues** and to find the relevant entries in large logs, always validating the output against live systems before acting. Built **Ask Your Logs**, a proof-of-concept FastAPI service that reads Elasticsearch logs, redacts secrets, and asks a local or cloud LLM for a plain-English summary.
+    description: Use AI in day-to-day operations to troubleshoot **VM slowness** and **cache issues** and find the relevant entries in large logs, always validating the output against live systems before acting. Built **Ask Your Logs**, a proof-of-concept FastAPI service that reads Elasticsearch logs, redacts secrets, and asks a local or cloud LLM for a plain-English summary.
     tags: [AI, GitHub Copilot, FastAPI, Elasticsearch, Ollama]
     links:
       - { label: Ask Your Logs on GitHub, url: "https://github.com/harshakondreddy/Ask-your-logs" }

@@ -10,7 +10,7 @@
         {%- endfor %}
       </div>
       <div class="ab-right reveal-right">
-        <div class="dash" id="dash" aria-label="Key production stats">
+        <div class="dash" id="dash" role="group" aria-label="Key production stats">
           {%- for st in a.stats %}
           <div class="dcell">
             <div class="dlbl">{{ st.label | escape }}</div>

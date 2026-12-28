@@ -19,7 +19,7 @@ I also build practical tools—from a published Chrome extension to macOS keyboa
 
 ## Engineering Focus
 
-- **Platforms:** Kubernetes across on-premises and cloud environments, RHEL, Kubespray, containerd, Helm, and Azure AKS.
+- **Platforms:** Kubernetes across on-premises and cloud environments, RHEL, Kubespray, containerd, Helm, AKS, and EKS.
 - **Automation & Delivery:** Ansible, Terraform, GitHub Actions, Jenkins, Docker, and Bash.
 - **Reliability & Operations:** Observability, certificate lifecycle, troubleshooting, production deployments, and recovery runbooks.
 - **Collaboration:** Infrastructure requirements, customer coordination, release handovers, and rollback planning.

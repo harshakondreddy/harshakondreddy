@@ -18,11 +18,11 @@
   <div class="cmdk-box">
     <div class="cmdk-in">
       {% include icon.html cls="fa-solid fa-magnifying-glass" %}
-      <input id="cmdkInput" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+      <input id="cmdkInput" type="text" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" aria-label="Search commands" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdkList">
     </div>
-    <div class="cmdk-list" id="cmdkList"></div>
+    <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Commands"></div>
   </div>
 </div>
 
-
-
+<!-- Short confirmations, e.g. "Email copied" -->
+<div id="toast" role="status" aria-live="polite"></div>

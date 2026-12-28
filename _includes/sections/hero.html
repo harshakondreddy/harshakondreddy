@@ -7,7 +7,7 @@
     <div class="hl">
       <div class="hbadge"><span class="dot"></span> {{ h.badge | escape }}</div>
       <h1 class="hname"><span class="w1">{{ h.first_name | escape | replace: " ", "&nbsp;" }}</span><br><span class="grd w2">{{ h.last_name | escape }}</span></h1>
-      <div class="htyped"><span class="htp" aria-hidden="true">~$</span> <span class="tc" id="typed"></span></div>
+      <div class="htyped"><span class="htp" aria-hidden="true">~$</span> <span class="tc" id="typed">{{ h.typed_roles | first | escape }}</span></div>
       <p class="hbio">
         {% include inline-markdown.html text=h.bio %}
       </p>
@@ -19,7 +19,7 @@
         <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="sico" title="LinkedIn" aria-label="LinkedIn">{% include icon.html cls="fa-brands fa-linkedin" %}</a>
         <a href="mailto:{{ s.email }}" class="sico" title="Email" aria-label="Email">{% include icon.html cls="fa-solid fa-envelope" %}</a>
       </div>
-      <div class="hclock" id="hclock" aria-label="Local time{% if s.clock.city != "" %} in {{ s.clock.city | escape }}{% endif %}">
+      <div class="hclock" id="hclock" role="group" aria-label="Local time{% if s.clock.city != "" %} in {{ s.clock.city | escape }}{% endif %}">
         <span class="hc-dot" aria-hidden="true"></span>
         <span id="hgreet">Good evening</span>
         <b>·</b>
@@ -32,7 +32,7 @@
         <div class="avring"></div>
         <div class="avimg">
           {%- for photo in h.photos %}
-          <img class="av-slide{% if forloop.first %} active{% endif %}" src="{{ photo }}" alt="{{ s.name | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          <img class="av-slide{% if forloop.first %} active{% endif %}" src="{{ photo }}" alt="{% if forloop.first %}{{ s.name | escape }}{% endif %}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
           {%- endfor %}
         </div>
         {%- if s.location_short != "" %}

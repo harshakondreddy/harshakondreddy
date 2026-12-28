@@ -28,7 +28,12 @@
   <title>{{ site.data.site.page_title | escape }}</title>
   <meta name="description" content="{{ site.data.site.meta_description | escape }}">
   <meta property="og:title" content="{{ site.data.site.page_title | escape }}">
-  <meta property="og:image" content="{{ site.data.site.share_image }}">
+  {%- comment -%} Link previews (LinkedIn, Slack, etc.) need full https addresses {%- endcomment %}
+  <meta property="og:description" content="{{ site.data.site.meta_description | escape }}">
+  <meta property="og:url" content="{{ site.data.site.site_url }}">
+  <meta property="og:image" content="{{ site.data.site.site_url }}{{ site.data.site.share_image }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="{{ site.data.site.site_url }}">
   <meta property="og:type" content="website">
   <link rel="icon" href="{{ site.data.site.favicon }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
