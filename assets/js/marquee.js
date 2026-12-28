@@ -14,7 +14,7 @@
   new IntersectionObserver(function(en){mqOn=en[0].isIntersecting;if(mqOn&&!mqRaf)loop();}).observe(mq);
   function loop(){
     mqRaf=0;if(!mqOn)return;
-    if(!dragging){vel=Math.abs(vel)>0.06?vel*0.94:(paused?0:-AUTO);offset+=vel;}
+    if(!dragging){vel=Math.abs(vel)>0.06?vel*0.94:(paused||window.__noGPU?0:-AUTO);offset+=vel;}
     if(trackHalf)offset=wrap(offset);
     track.style.transform='translateX('+offset.toFixed(1)+'px)';
     mqRaf=requestAnimationFrame(loop);

@@ -19,7 +19,7 @@ window.ico=ico;
     var t=(want||root.getAttribute('data-theme'))==='dark'?'light':'dark';want=t;
     function apply(){root.setAttribute('data-theme',t);try{sessionStorage.setItem('hk-theme',t);}catch(e){}}
     /* Circular reveal from the toggle button (View Transitions API); instant switch where unsupported */
-    if(document.startViewTransition&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    if(document.startViewTransition&&!window.__noGPU&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
       var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       root.style.setProperty('--vtx',x+'px');root.style.setProperty('--vty',y+'px');
       root.style.setProperty('--vtr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
@@ -308,6 +308,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nl.classLis
   var _orbR=avw.offsetWidth/2+(innerWidth<768?28:42);
   window.addEventListener('resize',function(){_orbR=avw.offsetWidth/2+(innerWidth<768?28:42);},{passive:true});
   function frame(){
+    if(window.__noGPU){orbRaf=0;return;}   /* switched to light mode */
     var R=_orbR;
     speed+=(tSpeed-speed)*.05;tilt+=(tTilt-tilt)*.06;rotZ+=(tRotZ-rotZ)*.06;
     var sv=Math.min(Math.abs(window.__scrollVel||0)*.02,1.6);window.__scrollVel=(window.__scrollVel||0)*.9;
@@ -469,7 +470,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nl.classLis
     io.observe(dash);
   })();
 
-  /* ── Skills: category filter + core highlight ── */
+  /* ── Skills: category filter ── */
   (function(){
     var section=document.getElementById('skills'); if(!section)return;
     var cats=[].slice.call(section.querySelectorAll('.scat'));
@@ -486,21 +487,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nl.classLis
     });
     var skats=section.querySelector('.skats');
     if(skats)skats.parentNode.insertBefore(wrap,skats);
-    /* core skills and their % come from "core_percent" in _data/skills.yml (rendered as data-prof) */
-    var prof={};
-    section.querySelectorAll('.skc[data-prof]').forEach(function(c){var s=c.querySelector('span');if(s)prof[s.textContent.trim().toLowerCase()]=c.getAttribute('data-prof');});
-    section.querySelectorAll('.skc').forEach(function(chip){
-      var span=chip.querySelector('span'),name=span?span.textContent.trim().toLowerCase():'';
-      if(prof[name]!=null){
-        chip.classList.add('core');
-        chip.setAttribute('data-prof',prof[name]);
-        chip.title='Proficiency '+prof[name]+'% · core stack';
-        chip.setAttribute('role','button');chip.setAttribute('tabindex','0');
-        chip.setAttribute('aria-label',name+' — proficiency '+prof[name]+'%, core stack');
-        chip.addEventListener('click',function(){chip.classList.toggle('show');});
-        chip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();chip.classList.toggle('show');}});
-      }
-    });
   })();
 
   /* ── Experience: tech filter + metric chips + collapse ── */

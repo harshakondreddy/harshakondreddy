@@ -2,27 +2,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>(function(){var t=null;try{localStorage.removeItem('hk-theme');t=sessionStorage.getItem('hk-theme');}catch(e){}t=t||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})()</script>
   <script>
-  /* GPU acceleration detection — runs synchronously so CSS class is present before first paint */
+  /* Graphics check: runs before the first paint. Without hardware acceleration the page
+     uses a light version (class "no-gpu"): no glass blur, no 3D, no constant animation.
+     To preview either version, add ?graphics=off or ?graphics=on to the address. */
   (function(){
+    var forced=(location.search.match(/[?&]graphics=(on|off)\b/)||[])[1];
+    function lite(){document.documentElement.classList.add('no-gpu');window.__noGPU=true;}
     function detectSoftwareRenderer(){
       try{
         var c=document.createElement('canvas');
         var gl=c.getContext('webgl')||c.getContext('experimental-webgl');
-        if(!gl)return true; /* no WebGL at all → definitely software */
+        if(!gl)return true; /* no WebGL at all: graphics are off */
         var dbg=gl.getExtension('WEBGL_debug_renderer_info');
-        if(dbg){
-          var r=(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||'').toLowerCase();
-          /* SwiftShader = Chrome's CPU renderer; llvmpipe = Mesa CPU renderer */
-          if(/swiftshader|llvmpipe|softpipe|microsoft basic render/i.test(r))return true;
-        }
-        return false;
+        var r=dbg?(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||'').toLowerCase():'';
+        var ext=gl.getExtension('WEBGL_lose_context');if(ext)ext.loseContext();   /* free it straight away */
+        /* SwiftShader = Chrome's CPU renderer; llvmpipe = Mesa CPU renderer */
+        return /swiftshader|llvmpipe|softpipe|microsoft basic render/i.test(r);
       }catch(e){return false;}
     }
-    if(detectSoftwareRenderer()){
-      document.documentElement.classList.add('no-gpu');
-      /* expose flag for JS feature gates below */
-      window.__noGPU=true;
-    }
+    if(forced==='off'||(!forced&&detectSoftwareRenderer())){lite();return;}
+    if(forced==='on')return;
+    /* Safety net: some browsers and remote desktops hide a missing graphics card.
+       Measure real speed after loading; if it stays under about 20 frames a second, switch to the light version. */
+    addEventListener('load',function(){
+      var slow=0,checks=0;
+      function measure(){
+        if(document.hidden){document.addEventListener('visibilitychange',function again(){if(!document.hidden){document.removeEventListener('visibilitychange',again);setTimeout(measure,1000);}});return;}
+        var n=0,t0=performance.now();
+        requestAnimationFrame(function step(){
+          n++;var d=performance.now()-t0;
+          if(d<1000){requestAnimationFrame(step);return;}
+          if(document.hidden){setTimeout(measure,1000);return;}
+          checks++;slow=n*1000/d<20?slow+1:0;
+          if(slow>=2)lite();else if(checks<4)setTimeout(measure,500);
+        });
+      }
+      setTimeout(measure,1200);
+    });
   })();
   </script>
   <title>{{ site.data.site.page_title | escape }}</title>

@@ -822,8 +822,6 @@
   .skf.act{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(224,90,15,.3)}
   .scat{transition:opacity .35s var(--ease),transform .35s var(--ease)}
   .scat.hide{display:none}
-  .skc.core{border-color:var(--border-h);box-shadow:0 0 0 1px rgba(255,122,26,.25),var(--neu)}
-  .skc.core::after{content:'★';margin-left:.25rem;color:var(--acc);font-size:.65rem}
 
   /* ── Experience filters + collapse ── */
   .exp-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:2rem;margin-bottom:.4rem}
@@ -864,8 +862,6 @@
   .about-note i{color:var(--p);margin-top:.18rem;flex-shrink:0}
 
   /* ── Touch / coarse-pointer refinements ── */
-  .skc.core{cursor:pointer}
-  .skc.core.show::after{content:'★ 'attr(data-prof)'%';margin-left:.25rem;color:var(--acc);font-size:.65rem;font-weight:700}
   #btt{right:calc(1.5rem + env(safe-area-inset-right, 0px));bottom:calc(1.5rem + env(safe-area-inset-bottom, 0px))}
   @media(hover:none){
     .nlinks a{padding:.6rem .95rem}
@@ -1056,3 +1052,25 @@
   .btnP,.skf.act,.expf.act{background:linear-gradient(135deg,#b8460a,#ca4b0a)!important}
   /* Podman's dark purple disappears on the dark background */
   [data-theme="dark"] .devicon-podman-plain.colored{color:#c08fd6}
+
+  /* ════ Light mode for browsers without graphics acceleration ════
+     Set by _includes/head.html. No glass blur anywhere and nothing that keeps repainting. */
+  .no-gpu *,.no-gpu *::before,.no-gpu *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .no-gpu :is(.avw,.dot,.sl,.ddot,.hc-dot,.bcube i){animation:none!important}
+  .no-gpu #cmdk{background:rgba(5,7,10,.8)}
+  .no-gpu :is(.orb,.orb-ring){display:none}
+
+  /* ════ Phones and tablets ════ */
+  .scue span{font-size:.7rem}
+  @media(max-width:960px){
+    /* Menu scrolls when the screen is too short for every link, e.g. a phone held sideways */
+    .nlinks.open{max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain}
+  }
+  @media(max-width:960px) and (max-height:480px){
+    .nlinks.open{display:grid;grid-template-columns:1fr 1fr}
+  }
+  @media (pointer:coarse){
+    .skf,.expf{min-height:38px;padding:.45rem 1rem}
+    .exp-toggle,.proj-toggle,.proj-links .proj-link{min-height:40px}
+    .proj-links{gap:0 1.3rem}
+  }

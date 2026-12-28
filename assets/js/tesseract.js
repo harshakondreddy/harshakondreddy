@@ -76,7 +76,7 @@
   var paused=false,inView=true,raf=null,tid;
   var coarse=matchMedia('(pointer:coarse)').matches,fr=0;
   function loop(){
-    if(paused||!inView){raf=null;return;}
+    if(paused||!inView||window.__noGPU){raf=null;return;}
     mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
     var sv=Math.min(Math.abs(window.__scrollVel||0)*.0012,.05);
     a+=.0035+sv;rb+=.0022+sv*.6;rc+=.0016;
