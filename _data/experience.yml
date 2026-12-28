@@ -109,7 +109,7 @@ jobs:
 
   - role: System Engineer
     company: Zealeers Technologies Pvt Ltd
-    company_note: client — HDFC Limited
+    company_note: "client: HDFC Limited"
     location: Hyderabad, India
     period: Feb 2016 – May 2017 · 1 yr 4 mo
     emoji: 🖥️
