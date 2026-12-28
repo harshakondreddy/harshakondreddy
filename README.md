@@ -10,11 +10,12 @@ I also build practical tools—from a published Chrome extension to macOS keyboa
 
 ## Selected Projects
 
-- **[Hatch](https://github.com/harshakondreddy/Hatch-SSHClient)** — A lightweight macOS SSH client built with Rust and Tauri, with split terminals, SFTP, jump hosts, port tunnels and `sudo` handling.
+- **[Hatch](https://github.com/harshakondreddy/Hatch-SSHClient)** — A lightweight SSH client for Apple Silicon Macs, built with Rust and Tauri: split terminals, SFTP, jump hosts, port tunnels, `sudo` handling and a read-only Kubernetes view.
 - **[SpringInfo](https://github.com/harshakondreddy/springinfo)** — A Chrome extension I created and published that helps inspect Spring services registered in Eureka, with service information, Swagger links, and table navigation tools.
-- **[HacKey](https://github.com/harshakondreddy/HacKey)** — A local-first macOS tool for keyboard-driven clicking and scrolling using Accessibility APIs.
+- **[HacKey](https://github.com/harshakondreddy/HacKey)** — A local-first macOS app for clicking and scrolling without the mouse, using letter labels and fuzzy search over the Accessibility APIs.
 - **[AI Skills](https://github.com/harshakondreddy/AI-skills)** — Reusable agent skills, including an engineering workflow that structures planning, execution, and verification around observable evidence.
 - **[Ask Your Logs](https://github.com/harshakondreddy/Ask-your-logs)** — Proof-of-concept FastAPI service that reads Elasticsearch logs, redacts secrets, and asks a local or cloud LLM for a plain-English summary.
+- **[Docker Services](https://github.com/harshakondreddy/Docker-services)** — Small Kubernetes and Docker setups from personal R&D, including a local LLM on Kubernetes and a dependency-check init container.
 
 ## Engineering Focus
 

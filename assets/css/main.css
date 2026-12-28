@@ -1011,6 +1011,9 @@
     .proj-card:first-child:nth-last-child(3n+1){grid-column:1 / -1}
   }
 
+  /* Keep the icons orbiting the hero photo inside the screen on laptop widths */
+  @media (min-width:1025px) and (max-width:1420px){.hr{margin-right:3.75rem}}
+
   /* Terminal prompt before the rotating role */
   .htyped .htp{color:var(--gr);font-weight:600}
   /* Former company name shown after the current one */

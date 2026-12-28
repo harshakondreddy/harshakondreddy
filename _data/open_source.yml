@@ -13,17 +13,27 @@ section:
   subtitle: Personal tools and experiments with source code on GitHub.
 
 repos:
+  - name: Hatch
+    emoji: 🐣
+    status: v0.4 release
+    description: A lightweight **SSH client for Apple Silicon Macs**, built with Rust and Tauri around a DevOps engineer's day — split terminals, SFTP, jump hosts, port tunnels, working as root through sudo, and a read-only Kubernetes view. Installers are built with GitHub Actions.
+    tags: [Rust, Tauri, SSH, macOS, GitHub Actions]
+    links:
+      - { label: GitHub, url: "https://github.com/harshakondreddy/Hatch-SSHClient" }
+      - { label: Download, url: "https://github.com/harshakondreddy/Hatch-SSHClient/releases/latest" }
+
   - name: HacKey
     emoji: ⌨️
-    status: In development
-    description: A local-first **macOS** tool for keyboard-driven clicking and scrolling. It reads the frontmost window's Accessibility tree and puts short keyboard labels over clickable elements, inspired by Vimium and Homerow.
+    status: v0.3 release
+    description: A local-first **macOS** app for clicking and scrolling without the mouse. It reads the Accessibility tree and puts short letter labels on clickable elements, with fuzzy search by name. No network access, no telemetry.
     tags: [Swift, macOS, Accessibility]
     links:
       - { label: GitHub, url: "https://github.com/harshakondreddy/HacKey" }
+      - { label: Download, url: "https://github.com/harshakondreddy/HacKey/releases/latest" }
 
   - name: AI Skills
     emoji: 🧠
-    description: Reusable **AI agent skills** — Loop Engineering, which structures technical work as plan → act → observe → verify → reflect → report, and a practical Trip Planner.
+    description: Reusable **AI agent skills** — Loop Engineering, which structures technical work as plan → act → observe → verify → reflect → report; be-fable, a working method for checking assumptions and flagging irreversible steps; and a practical Trip Planner.
     tags: [AI Agents, Prompt Engineering, Automation]
     links:
       - { label: GitHub, url: "https://github.com/harshakondreddy/AI-skills" }
@@ -35,3 +45,11 @@ repos:
     tags: [Python, FastAPI, Elasticsearch, Kubernetes]
     links:
       - { label: GitHub, url: "https://github.com/harshakondreddy/Ask-your-logs" }
+
+  - name: Docker Services
+    emoji: 🐳
+    status: R&D notebook
+    description: Small, self-contained **Kubernetes and Docker** setups — a local LLM on Kubernetes (Ollama with Gemma 3), an init container that waits for dependent services, and Windows and macOS VMs in Docker.
+    tags: [Kubernetes, Docker, Ollama, Init Containers]
+    links:
+      - { label: GitHub, url: "https://github.com/harshakondreddy/Docker-services" }
